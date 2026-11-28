@@ -1,6 +1,8 @@
 # Dream Signal — Multimodal Dream Analysis Engine
 
-Dream Signal is a cinematic, premium-grade dream intelligence application designed to record, transcribe, interpret, and visually map user dreams. It leverages a modern React frontend, a Node.js Express backend, and a specialized Python FastAPI AI microservice running local and API-driven ML models.
+Record a dream in the React app and follow it from audio to transcript. Express manages the recording and streams progress to the browser. A FastAPI service runs Whisper transcription and builds embeddings that connect related entries.
+
+A listener can connect after processing has finished. The events endpoint sends the current state as its first frame so the screen can show the completed entry. The backend suite checks that late-listener case and verifies that a user’s export contains only their own entries. [Event-stream tests](backend/tests/streamDreamEvents.test.js) · [Export tests](backend/tests/exportDreams.test.js) · [Open DreamSignal](https://dream-signal.vercel.app)
 
 ---
 
